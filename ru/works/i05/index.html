@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ru"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://coralearring.github.io/portfolio/ru/works/i05/"><title>Как писать для интерфейса автоматической расшифровки | Анна Киршин</title><meta name="description" content="Стандарт разделяет создание расшифровки, проверку человеком и отправку фрагмента."><link rel="alternate" hreflang="en" href="https://coralearring.github.io/portfolio/en/works/i05/"><link rel="stylesheet" href="/portfolio/_astro/_route_.pfMATWQD.css"></head> <body id="top"> <a class="skip" href="#main">К содержанию</a> <header class="masthead"> <div class="wrap bar"> <a class="brand label" href="/portfolio/ru/">Анна Киршин</a> <nav class="desktop-nav label" aria-label="Основная навигация"> <a aria-current="page" href="/portfolio/ru/work/">Работы</a><a href="/portfolio/ru/about/">Обо мне</a><a href="/portfolio/ru/cv/">Резюме</a> <a href="/portfolio/ru/contact/">Контакты</a> </nav> <div class="languages label"> <span aria-current="true">RU</span><span aria-hidden="true">/</span> <a lang="en" hreflang="en" aria-label="English" href="/portfolio/en/works/i05/">EN</a> </div> <details class="mobile-nav"> <summary class="label">Меню</summary> <nav class="label" aria-label="Основная навигация"> <a aria-current="page" href="/portfolio/ru/work/">Работы</a><a href="/portfolio/ru/about/">Обо мне</a><a href="/portfolio/ru/cv/">Резюме</a> <a href="/portfolio/ru/contact/">Контакты</a> </nav> </details> </div> </header> <main id="main" class="wrap"> <article> <header class="page-hero article-hero"> <a class="text-link back-link" href="/portfolio/ru/work/"><span aria-hidden="true">←</span> Работы</a> <ul class="article-meta label"> <li>I05</li> <li>Оригинал · EN</li> <li>UX-стандарт</li> <li>Демонстрационная работа</li>  </ul> <h1 lang="en">Writing for a transcript that can still change</h1> <p class="copy">Стандарт разделяет создание расшифровки, проверку человеком и отправку фрагмента.</p>  </header> <dl class="rule grid article-brief"> <div class="left copy"><dt class="label">Для кого</dt><dd>Продуктовые команды</dd></div> <div class="right copy"><dt class="label">Задача</dt><dd>Различать обработку и проверку текста</dd></div> </dl> <div class="grid rule reading-grid"> <aside class="article-toc"> <nav aria-label="В этом материале"> <p class="label">В этом материале</p> <ul lang="en"><li><a href="#name-the-object-on-the-button">Name the object on the button</a></li><li><a href="#put-limits-where-they-affect-the-choice">Put limits where they affect the choice</a></li><li><a href="#distinguish-progress-from-review">Distinguish progress from review</a></li><li><a href="#sharing-and-deletion">Sharing and deletion</a></li><li><a href="#acceptance-test">Acceptance test</a></li></ul> </nav> </aside> <div class="prose" lang="en"><p>Margin Audio · US English interface guide for an AI transcription workspace</p>
+<p>A producer uploads an interview, checks the speakers, approves a quote and sends a clip to an editor. The original interface called the machine transcript “Final” as soon as processing ended. Reserve <strong>Reviewed</strong> for a passage a person has checked against the recording. The software cannot tell whether a speaker consented to publication.</p>
+<h2 id="name-the-object-on-the-button">Name the object on the button</h2>
+<p>Use sentence case and a verb. A button should still make sense if someone reads it without the panel title.</p>
+<table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Use</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process</td>
+<td>Create transcript</td>
+<td>A recording is ready</td>
+</tr>
+<tr>
+<td>Accept all</td>
+<td>Apply 12 speaker changes</td>
+<td>The producer has reviewed a batch</td>
+</tr>
+<tr>
+<td>Confirm</td>
+<td>Delete audio and transcript</td>
+<td>Both files will be removed</td>
+</tr>
+<tr>
+<td>Retry</td>
+<td>Upload missing audio</td>
+<td>Only the last segment failed</td>
+</tr>
+</tbody>
+</table>
+<p>Two adjacent buttons cannot both say Edit. Use <strong>Edit transcript</strong> and <strong>Edit speaker names</strong>. Keep the primary action first in reading order. If a translation needs two lines, allow it to wrap.</p>
+<h2 id="put-limits-where-they-affect-the-choice">Put limits where they affect the choice</h2>
+<p><strong>Recording language</strong><br>
+Choose the language spoken for most of the interview. You can set a different language for a selected clip later.</p>
+<p><strong>Speaker names</strong><br>
+Names appear in exported transcripts. Use a label such as Guest 1 if you plan to remove names.</p>
+<p>For an uncertain word, mark the passage <strong>Check audio at 08:14</strong>. Do not invent a confidence percentage or silently replace a proper name. If the file contains only music, say <strong>We couldn’t find speech in this recording. Play the file to check you uploaded the right one.</strong> Offer <strong>Play audio</strong> and <strong>Choose another file</strong>.</p>
+<h2 id="distinguish-progress-from-review">Distinguish progress from review</h2>
+<p>During upload · <strong>18 of 24 minutes uploaded. Keep this tab open.</strong></p>
+<p>After interruption · <strong>The first 18 minutes are saved. Select the same recording to upload the remaining 6 minutes.</strong> Show this only when the server confirms the saved segment. If the file differs, keep the first segment and offer <strong>Find original recording</strong>.</p>
+<p>On completion · <strong>Transcript ready for review. We marked 4 passages to check.</strong><br>
+Email subject · <strong>Your interview is ready to review</strong>. Keep guest names and quotes out of notifications.</p>
+<p>After a text edit · <strong>This passage changed after review. Listen again to mark it reviewed.</strong><br>
+<strong>Play from 08:14</strong> · <strong>Mark as reviewed</strong> (available after playback)</p>
+<h2 id="sharing-and-deletion">Sharing and deletion</h2>
+<p><strong>Share a 42-second clip with Lee?</strong><br>
+Lee can play and download this clip. The full interview stays private.<br>
+<strong>Share clip</strong> · <strong>Cancel</strong></p>
+<p><strong>Delete the interview?</strong><br>
+The recording and transcript will be permanently deleted. Copies already downloaded will remain with their recipients.<br>
+<strong>Delete audio and transcript</strong> · <strong>Keep interview</strong></p>
+<h2 id="acceptance-test">Acceptance test</h2>
+<p>Give an editor a partly uploaded recording, a misspelled name and a reviewed quote. Ask them to resume, correct the name and share only the quote. Verify that a change within the quote clears its review mark, the name appears in the export and the recipient can access only the intended clip. If the editor thinks “Reviewed” means “Cleared for publication”, revise the label before release.</p></div> </div> </article> <section class="section rule"> <h2>Ещё по теме</h2> <ul class="work-list"> <li class="grid work-row" data-work="J05" data-title="Packetmill 4.8 | Delivery receipts for scheduled exports Подтверждения доставки при экспорте по расписанию" data-teaser="Инструкция помогает отличить создание файла от доставки и восстановить передачу. Release guidance separates file creation from delivery and explains how to retry." data-priority="158"> <span class="work-id label muted">J05</span> <div class="work-heading"> <p class="label muted">Документация и стратегии</p> <h3><a href="/portfolio/ru/works/j05/">Подтверждения доставки при экспорте по расписанию</a></h3> </div> <p class="right copy work-teaser">Инструкция помогает отличить создание файла от доставки и восстановить передачу.</p> <span class="work-lang label" title="Оригинал">EN</span> </li> </ul> </section></main> <footer class="wrap"> <div class="footer rule"> <div> <p class="label">Анна Киршин</p> <a href="mailto:annakirshin@gmail.com">annakirshin@gmail.com</a> </div>  <a class="text-link" href="#top">Наверх <span aria-hidden="true">↑</span></a> </div> </footer> </body></html>

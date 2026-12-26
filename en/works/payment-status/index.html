@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One payment, four different moments — Anna Kirshin</title><meta name="description" content="One payment, four different moments · Payment UX　 /　 EN · Anna Kirshin"><link rel="canonical" href="https://coralearring.github.io/portfolio/en/works/payment-status/"><link rel="alternate" hreflang="en" href="https://coralearring.github.io/portfolio/en/works/payment-status/"><link rel="alternate" hreflang="ru" href="https://coralearring.github.io/portfolio/ru/works/payment-status/"><meta property="og:title" content="One payment, four different moments — Anna Kirshin"><meta property="og:description" content="One payment, four different moments · Payment UX　 /　 EN · Anna Kirshin"><meta property="og:type" content="article"><meta property="og:image" content="https://coralearring.github.io/portfolio/images/anna-kirshin-portrait-approved.jpg"><meta property="og:image:alt" content="Anna Kirshin"><meta property="og:url" content="https://coralearring.github.io/portfolio/en/works/payment-status/"><meta property="og:locale" content="en_GB"><link rel="stylesheet" href="/portfolio/_astro/_route_.pfMATWQD.css"></head><body class=""><a href="#main" class="skip">Skip to content</a><header id="top"><div class="wrap bar"><a class="logo" href="/portfolio/en/">Anna Kirshin</a><nav><a class="now" href="/portfolio/en/work/">Work</a><a class="" href="/portfolio/en/about/">About</a><a class="" href="/portfolio/en/cv/">CV</a><a class="" href="/portfolio/en/contact/">Contact</a></nav><span class="langs"><a lang="ru" hreflang="ru" href="/portfolio/ru/works/payment-status/" class="swap">RU</a> / <b>EN</b></span><details class="menu"><summary>Menu <span>+</span></summary><nav><a class="now" href="/portfolio/en/work/">Work</a><a class="" href="/portfolio/en/about/">About</a><a class="" href="/portfolio/en/cv/">CV</a><a class="" href="/portfolio/en/contact/">Contact</a></nav></details></div></header><main id="main"><div class="wrap read"><div class="breadcrumb"><a class="" href="/portfolio/en/work/">← Work</a><span class="cap">Payment UX　 /　 EN</span></div><h1>One payment, four different moments</h1><div class="articlegrid"><aside><details class="toc" open><summary>Contents <span>↓</span></summary><a href="#part-1">Upcoming payment</a><a href="#part-2">An automatic debit is scheduled</a><a href="#part-4">Payment received, but not yet applied</a><a href="#part-5">Payment applied</a><a href="#part-6">If the connection drops after submission</a><a href="#part-7">Support response</a></details></aside><article lang="en"><p><em>Transactional email, push notifications and in-app copy for an instalment account</em></p>
+<h2 id="part-1">Upcoming payment</h2>
+<p><strong>Email subject:</strong> Your next payment is due on <span class="field">date</span></p>
+<p><strong>Preview text:</strong> Check the amount and how you plan to pay.</p>
+<p>Hi <span class="field">first name</span>,</p>
+<p>Your next scheduled payment is <span class="field">amount</span>, due on <span class="field">date</span>. You can find the full payment schedule and available payment methods in your account.</p>
+<p>If you have arranged automatic payments, check the date of the scheduled debit before making a separate payment.</p>
+<p><strong>View payment details</strong></p>
+<p>We never ask you to send a password or verification code by email.</p>
+<p><strong>Push:</strong> A payment is coming up. Open your account to check the amount and due date.</p>
+<p>The push notification deliberately omits amounts to avoid displaying financial information on a locked screen.</p>
+<h2 id="part-2">An automatic debit is scheduled</h2>
+<p><strong>Upcoming automatic payment</strong></p>
+<p><span class="field">amount</span> · <span class="field">date</span><br/>
+Account ending <span class="field">last four</span></p>
+<p>This payment is scheduled, but has not yet been taken from your account. If you'd rather pay another way, check whether you can change or cancel the scheduled debit before making a separate payment.</p>
+<p><strong>Manage automatic payments</strong></p>
+<p>Secondary action: View payment schedule.</p>
+<h3 id="part-3">Cancellation confirmation</h3>
+<p><strong>Turn off automatic payments?</strong></p>
+<p>This will stop future automatic payments that have not already begun processing. Your loan and payment dates will stay the same. You will need to make payments using another available method.</p>
+<p><strong>Turn off automatic payments</strong> · <strong>Keep automatic payments</strong></p>
+<p>If the next debit is already processing, a separate status appears:</p>
+<p><strong>Your next automatic payment is already being processed</strong></p>
+<p>Turning off automatic payments will affect later debits. Check the payment status before paying again.</p>
+<h2 id="part-4">Payment received, but not yet applied</h2>
+<p><strong>We're processing your payment</strong></p>
+<p>Payment submitted: <span class="field">amount</span><br/>
+Submitted on: <span class="field">date time</span><br/>
+Reference: <span class="field">payment reference</span></p>
+<p>The amount due in your payment schedule may not change until we finish processing the payment. Check its status before trying again.</p>
+<p><strong>View payment history</strong></p>
+<p>A failed status, shown only when the payment provider confirms a failure:</p>
+<p><strong>This payment didn't go through</strong></p>
+<p>No successful payment has been recorded for reference <span class="field">payment reference</span>. Check your bank account for any pending authorisation before starting another payment.</p>
+<p><strong>View payment methods</strong> · <strong>Get help</strong></p>
+<h2 id="part-5">Payment applied</h2>
+<p><strong>Payment applied to your loan</strong></p>
+<p>We applied <span class="field">amount</span> to your loan on <span class="field">date</span>. Your account now shows the updated balance and payment schedule.</p>
+<p><strong>View receipt</strong> · <strong>View payment schedule</strong></p>
+<h2 id="part-6">If the connection drops after submission</h2>
+<p><strong>We can’t confirm the payment yet</strong></p>
+<p>Please don’t pay again. Check the status of your original payment or contact us if it’s missing from your history.</p>
+<p><strong>Check status</strong> · <strong>Contact support</strong></p>
+<p><strong>Implementation note.</strong> This screen retrieves the existing attempt. It must not create another debit. Announce a change of state once, keep focus on the current control and leave the full reference inside the signed-in account. Confirm that a delayed reminder is suppressed when payment has already been applied.</p>
+<h2 id="part-7">Support response</h2>
+<p>Hi <span class="field">first name</span>,</p>
+<p>I can see the payment reference you provided, but the account has not yet confirmed that the payment was applied. A pending entry at your bank doesn't necessarily mean we've received the funds. Please don't send another payment while we check the first.</p>
+<p>You can find the result under Payment history. If the payment fails, we'll show that status separately, along with instructions for checking any pending authorisation before you pay again.</p>
+<hr/>
+<p><em>In this prototype, a payment can be submitted before the lender receives the funds. The provider’s status determines when the customer can safely try again.</em></p>
+</article></div><div class="sectionlabel"><span class="cap">Related work</span></div><div class="rows"><a href="/portfolio/en/works/money-language/" class="row" data-k="works/money-language" data-tags="money editing corporate strategy" data-lang="EN"><span>Editorial policy</span><strong>A customer&#x27;s money is not a copywriting metaphor</strong><small>EN</small><b aria-hidden="true">↗</b></a><a href="/portfolio/en/works/inflation/" class="row" data-k="works/inflation" data-tags="analytics money editing editorial" data-lang="EN"><span>Financial editing</span><strong>Why prices can keep rising when inflation falls</strong><small>EN</small><b aria-hidden="true">↗</b></a></div></div></main>
+ <footer><div class="wrap"><div class="foot"><a class="" href="/portfolio/en/about/">Anna Kirshin</a><a class="" href="/portfolio/en/cv/">CV</a><a href="#top">Top ↑</a></div><a class="mail" href="mailto:annakirshin@gmail.com">annakirshin@gmail.com ↗</a></div></footer><script src="/portfolio/site.js"></script></body></html>

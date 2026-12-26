@@ -1,78 +1,67 @@
-<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://coralearring.github.io/portfolio/en/works/j04/"><title>The exit test for a new software vendor | Anna Kirshin</title><meta name="description" content="A migration trial checks how invoice links survive a change of vendor."><link rel="alternate" hreflang="ru" href="https://coralearring.github.io/portfolio/ru/works/j04/"><link rel="stylesheet" href="/portfolio/_astro/_route_.pfMATWQD.css"></head> <body id="top"> <a class="skip" href="#main">Skip to content</a> <header class="masthead"> <div class="wrap bar"> <a class="brand label" href="/portfolio/en/">Anna Kirshin</a> <nav class="desktop-nav label" aria-label="Main navigation"> <a aria-current="page" href="/portfolio/en/work/">Work</a><a href="/portfolio/en/about/">About</a><a href="/portfolio/en/cv/">CV</a> <a href="/portfolio/en/contact/">Contact</a> </nav> <div class="languages label"> <span aria-current="true">EN</span><span aria-hidden="true">/</span> <a lang="ru" hreflang="ru" aria-label="Русский" href="/portfolio/ru/works/j04/">RU</a> </div> <details class="mobile-nav"> <summary class="label">Menu</summary> <nav class="label" aria-label="Main navigation"> <a aria-current="page" href="/portfolio/en/work/">Work</a><a href="/portfolio/en/about/">About</a><a href="/portfolio/en/cv/">CV</a> <a href="/portfolio/en/contact/">Contact</a> </nav> </details> </div> </header> <main id="main" class="wrap"> <article> <header class="page-hero article-hero"> <a class="text-link back-link" href="/portfolio/en/work/"><span aria-hidden="true">←</span> Work</a> <ul class="article-meta label"> <li>J04</li> <li>Original · EN</li> <li>White paper</li> <li>Spec work</li>  </ul> <h1 lang="en">The exit test for a new software vendor</h1> <p class="copy">A migration trial checks how invoice links survive a change of vendor.</p>  </header> <dl class="rule grid article-brief"> <div class="left copy"><dt class="label">Audience</dt><dd>Software buyers</dd></div> <div class="right copy"><dt class="label">Brief</dt><dd>Test portability before purchase</dd></div> </dl> <div class="grid rule reading-grid"> <aside class="article-toc"> <nav aria-label="On this page"> <p class="label">On this page</p> <ul lang="en"><li><a href="#executive-brief">Executive brief</a></li><li><a href="#1-the-question-a-product-demo-rarely-answers">1. The question a product demo rarely answers</a></li><li><a href="#2-three-places-meaning-can-change">2. Three places meaning can change</a></li><li><a href="#3-a-trial-the-buyer-can-run">3. A trial the buyer can run</a></li><li><a href="#the-six-account-fixture">The six-account fixture</a></li><li><a href="#two-hours-three-owners">Two hours, three owners</a></li><li><a href="#4-how-two-offers-can-swap-places">4. How two offers can swap places</a></li><li><a href="#5-put-a-price-on-exceptions-you-can-resolve">5. Put a price on exceptions you can resolve</a></li><li><a href="#6-the-request-to-send-each-finalist">6. The request to send each finalist</a></li><li><a href="#sources-and-limits">Sources and limits</a></li></ul> </nav> </aside> <div class="prose" lang="en"><p><em>B2B white paper · Original English sample for a fictional procurement advisory firm, North Pier Research. Written for operations directors and data leads evaluating subscription software. The test data, vendor responses and cost model are illustrative.</em></p>
-<h2 id="executive-brief">Executive brief</h2>
-<p>Give each shortlisted vendor the same six customer accounts. Ask the team that would actually run your migration to move those accounts into a second system. Then have someone in billing find a particular invoice without using the original application.</p>
-<p>That last step can change the purchase decision. A file can contain every invoice and still leave a billing clerk unable to tell which customer owes the money.</p>
-<p>This paper sets out a two-hour trial for the final round of a software purchase. It covers accounts, contacts and invoices. It does not certify the portability of attachments, permissions, audit logs or custom integrations. Those need their own tests. The output is a short exception register and a decision to proceed, retest or pause.</p>
-<p><strong>Recommendation.</strong> Before comparing migration fees, require evidence that account identifiers survive the move and that every invoice still points to the right account. A lower fee has little value if the receiving team has to guess which records belong together.</p>
-<h2 id="1-the-question-a-product-demo-rarely-answers">1. The question a product demo rarely answers</h2>
-<p>A vendor exports a customer list, opens it in a spreadsheet and scrolls to the bottom. The row count matches. Procurement ticks “CSV export” on the scorecard.</p>
-<p>Now imagine two branches of the same retailer. They share a name and a billing address. One branch has a credit balance. The other has an unpaid invoice. The source system distinguishes them by account ID. The export contains the customer name on each invoice but leaves out the ID.</p>
-<p>A migration analyst can import every row by matching records on the customer name. The resulting report can even show the correct total outstanding balance. Neither check will tell the analyst whether a collection notice is about to go to the right branch.</p>
-<p>What buyers need to test is the relationship between the records.</p>
-<h2 id="2-three-places-meaning-can-change">2. Three places meaning can change</h2>
-<p><strong>In the export.</strong> A CSV file can represent a table without explaining what each column means. RFC 4180 documents common conventions for fields, quotation marks and embedded line breaks [1]. It gives the receiving team no business rule for deciding whether “0017” and “17” identify different customers. Obtain the field definitions as well as the files.</p>
-<p><strong>In the handoff.</strong> A spreadsheet may remove initial zeros or treat a long identifier as a number. Microsoft documents automatic conversions in Excel, including a limit of 15 significant digits for numeric precision [2]. Preserve the original export and load identifier columns explicitly as text. Changing the display format after digits have been lost cannot recover them.</p>
-<p><strong>In the destination.</strong> A valid source ID may be replaced by a new internal key. That can work perfectly well if the migration produces a durable mapping between the two. A useful model for documenting column types, keys and relationships is the W3C metadata vocabulary for tabular data [3]. A small buyer can start with a plain table recording the same decisions.</p>
-<h2 id="3-a-trial-the-buyer-can-run">3. A trial the buyer can run</h2>
-<p>Use synthetic records in an isolated test workspace. Ask the vendor to provide a standard export using the permissions and plan quoted to you. Have the buyer operate the destination. Record any step that requires support, an upgrade or a custom script.</p>
-<h3 id="the-six-account-fixture">The six-account fixture</h3>
-<table>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The exit test for a new software vendor — Anna Kirshin</title><meta name="description" content="Six records to test before signing a contract. Can you take your data with you?"><link rel="canonical" href="https://coralearring.github.io/portfolio/en/works/j04/"><link rel="alternate" hreflang="en" href="https://coralearring.github.io/portfolio/en/works/j04/"><link rel="alternate" hreflang="ru" href="https://coralearring.github.io/portfolio/ru/works/j04/"><meta property="og:title" content="The exit test for a new software vendor — Anna Kirshin"><meta property="og:description" content="Six records to test before signing a contract. Can you take your data with you?"><meta property="og:type" content="article"><meta property="og:image" content="https://coralearring.github.io/portfolio/images/anna-kirshin-portrait-approved.jpg"><meta property="og:image:alt" content="Anna Kirshin"><meta property="og:url" content="https://coralearring.github.io/portfolio/en/works/j04/"><meta property="og:locale" content="en_GB"><link rel="stylesheet" href="/portfolio/_astro/_route_.pfMATWQD.css"></head><body class=""><a href="#main" class="skip">Skip to content</a><header id="top"><div class="wrap bar"><a class="logo" href="/portfolio/en/">Anna Kirshin</a><nav><a class="now" href="/portfolio/en/work/">Work</a><a class="" href="/portfolio/en/about/">About</a><a class="" href="/portfolio/en/cv/">CV</a><a class="" href="/portfolio/en/contact/">Contact</a></nav><span class="langs"><a lang="ru" hreflang="ru" href="/portfolio/ru/works/j04/" class="swap">RU</a> / <b>EN</b></span><details class="menu"><summary>Menu <span>+</span></summary><nav><a class="now" href="/portfolio/en/work/">Work</a><a class="" href="/portfolio/en/about/">About</a><a class="" href="/portfolio/en/cv/">CV</a><a class="" href="/portfolio/en/contact/">Contact</a></nav></details></div></header><main id="main"><div class="wrap read"><div class="breadcrumb"><a class="" href="/portfolio/en/work/">← Work</a><span class="cap">Documentation and strategy　 /　 EN</span></div><h1>The exit test for a new software vendor</h1><div class="articlegrid"><aside><details class="toc" open><summary>Contents <span>↓</span></summary><a href="#part-1">What a matching row count can hide</a><a href="#part-2">Set up the trial</a><a href="#part-4">Compare exceptions, not just totals</a><a href="#part-5">Put a price on exceptions you can resolve</a><a href="#part-6">The request to send each finalist</a><a href="#part-7">Sources and scope</a></details></aside><article lang="en"><p>Before buying new software, give each finalist the same six synthetic customer accounts and have the people who would run your migration move them into a clean destination. Then ask billing to find one invoice without opening the original application. All six invoices can make it across, and the outstanding balance can match to the cent, while billing still has no way to tell which branch owes the money.</p>
+<p>Set aside two hours to check whether the receiving system can identify each account and keep its contacts and invoices with it. Record anything the team cannot reproduce, then decide whether to run a larger pilot, ask for another export or pause the purchase. Test attachments, permissions, audit logs and integrations separately.</p>
+<h2 id="part-1">What a matching row count can hide</h2>
+<p>Say two branches share a trading name and billing address. One is fully paid up and the other has an unpaid invoice. The source system uses account IDs to tell them apart, but the export puts only the display name on each invoice. An analyst can still import every row and produce a report with the right total, neither of which tells billing whether a collection notice is going to the right branch.</p>
+<p>The distinction can disappear at export, during the handoff or on import. <a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180</a> describes CSV conventions for fields, quotation marks and line breaks, but no file syntax tells the receiver whether 0017 and 17 identify the same customer. Ask for the field definitions. <a href="https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers">Excel’s automatic conversions</a> can strip initial zeros, and its numerical precision is limited to 15 significant digits. Keep the original export untouched and import identifier columns as text. Changing the display format after a digit is lost won’t bring it back.</p>
+<p>If the receiving system assigns new IDs, keep a record of which new ID goes with each old one so the team can use it to link invoices and contacts. The <a href="https://www.w3.org/TR/tabular-metadata/">W3C vocabulary for tabular data</a> shows how to describe column types, keys and relationships; a small buyer can start with a simple mapping sheet that records the same decisions.</p>
+<h2 id="part-2">Set up the trial</h2>
+<p>Use synthetic records in an isolated workspace. Ask for the standard export from the subscription tier and permission level in the proposal, and have someone on the buyer’s team run the import in the second system. Note anything that needs vendor support, an upgrade or a custom script so it can be priced separately.</p>
+<div class="table wide"><table>
 <thead>
 <tr>
 <th>Account ID as text</th>
 <th>Display name</th>
 <th>Detail to preserve</th>
-<th align="right">Invoice due</th>
+<th style="text-align:right">Invoice due</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0017</td>
-<td>Vale Books</td>
-<td>East branch</td>
-<td align="right">$120</td>
+<td data-label="Account ID as text"><div>0017</div></td>
+<td data-label="Display name"><div>Vale Books</div></td>
+<td data-label="Detail to preserve"><div>East branch</div></td>
+<td data-label="Invoice due" style="text-align:right"><div>$120</div></td>
 </tr>
 <tr>
-<td>17</td>
-<td>Vale Books</td>
-<td>West branch</td>
-<td align="right">$0</td>
+<td data-label="Account ID as text"><div>17</div></td>
+<td data-label="Display name"><div>Vale Books</div></td>
+<td data-label="Detail to preserve"><div>West branch</div></td>
+<td data-label="Invoice due" style="text-align:right"><div>$0</div></td>
 </tr>
 <tr>
-<td>9000000000000001</td>
-<td>Inkwell</td>
-<td>Long ID, final digit 1</td>
-<td align="right">$35</td>
+<td data-label="Account ID as text"><div>9000000000000001</div></td>
+<td data-label="Display name"><div>Inkwell</div></td>
+<td data-label="Detail to preserve"><div>Long ID ending in 1</div></td>
+<td data-label="Invoice due" style="text-align:right"><div>$35</div></td>
 </tr>
 <tr>
-<td>9000000000000002</td>
-<td>Inkwell</td>
-<td>Long ID, final digit 2</td>
-<td align="right">$80</td>
+<td data-label="Account ID as text"><div>9000000000000002</div></td>
+<td data-label="Display name"><div>Inkwell</div></td>
+<td data-label="Detail to preserve"><div>Long ID ending in 2</div></td>
+<td data-label="Invoice due" style="text-align:right"><div>$80</div></td>
 </tr>
 <tr>
-<td>B-04</td>
-<td>Paper, Ink &#x26; Co.</td>
-<td>Comma in name</td>
-<td align="right">$15</td>
+<td data-label="Account ID as text"><div>B-04</div></td>
+<td data-label="Display name"><div>Paper, Ink &amp; Co.</div></td>
+<td data-label="Detail to preserve"><div>Comma in name</div></td>
+<td data-label="Invoice due" style="text-align:right"><div>$15</div></td>
 </tr>
 <tr>
-<td>B-05</td>
-<td>Étage</td>
-<td>Two-line note</td>
-<td align="right">$50</td>
+<td data-label="Account ID as text"><div>B-05</div></td>
+<td data-label="Display name"><div>Étage</div></td>
+<td data-label="Detail to preserve"><div>Two-line note</div></td>
+<td data-label="Invoice due" style="text-align:right"><div>$50</div></td>
 </tr>
 </tbody>
-</table>
-<p>Create one invoice per account. Mark the West branch invoice as paid in full. Give the six invoices distinct IDs, I-01 through I-06 in table order. Create one contact for each account except B-05, which has two. Use the same display name for both Vale Books contacts. Enter “Side entrance” and “Ring twice” on separate lines in the B-05 note.</p>
-<p>The buyer now has a reference set of six accounts, seven contacts, six invoices and $300 outstanding. Preserve this reference separately from the export.</p>
-<h3 id="two-hours-three-owners">Two hours, three owners</h3>
-<p><strong>0–30 minutes · Application owner.</strong> Export the three tables. Save an untouched copy. Ask which column uniquely identifies an account, which columns link the other tables to it and what an empty value means. Record the answers in the mapping sheet.</p>
-<p><strong>30–80 minutes · Data lead.</strong> Import the accounts into a clean destination, then attach contacts and invoices using the documented keys. Save the mapping from source IDs to destination IDs. If a link is missing, mark the record unresolved. Do not repair it from the reference sheet. That would supply information the real migration team may never have.</p>
-<p><strong>80–120 minutes · Billing lead.</strong> Work in the destination alone. Find invoice I-01, name the branch and read back the balance. Repeat for I-02. Open B-05 and locate both contacts and the two lines of the note. Compare every invoice with its expected account using the mapping sheet. If the trial runs out of time, mark unfinished checks as untested.</p>
-<h2 id="4-how-two-offers-can-swap-places">4. How two offers can swap places</h2>
-<p>Consider two fictional vendors. Both export six accounts, seven contacts and six invoices. Both destination reports show $300 outstanding.</p>
-<table>
+</table></div>
+<p>Create one invoice per account, numbered I-01 to I-06 in table order. Mark the West branch invoice paid in full. Give each account one contact except B-05, which gets two; give the Vale Books contacts the same display name. In the B-05 note, put <em>Side entrance</em> and <em>Ring twice</em> on separate lines. Keep a reference set apart from the export: six accounts, seven contacts, six invoices and $300 outstanding.</p>
+<h3 id="part-3">Two hours, three owners</h3>
+<p><strong>0–30 minutes · Application owner.</strong> Export accounts, contacts and invoices, and save an untouched copy. Find out which field uniquely identifies each account, which fields connect contacts and invoices to it, and how the export represents a missing value. Write the answers in the mapping sheet.</p>
+<p><strong>30–80 minutes · Data lead.</strong> Import accounts into a clean destination, then attach contacts and invoices using the documented keys. Save the mapping from source to destination IDs. If a relationship can’t be recovered from the export and field definitions, mark it unresolved rather than repairing it from the reference sheet. The team won’t have that shortcut in a real migration.</p>
+<p><strong>80–120 minutes · Billing lead.</strong> Without using the original application, find I-01 and I-02, name the branch on each and report the balance. In B-05, find both contacts and both lines of the note. Compare every invoice with the account in the reference set, using the mapping to make the connection. If time runs out, mark any unfinished checks as untested.</p>
+<h2 id="part-4">Compare exceptions, not just totals</h2>
+<p>In the example below, both vendors export six accounts, seven contacts and six invoices, and both destination reports show $300 outstanding. Only one preserves enough information for billing to distinguish the two Vale Books invoices.</p>
+<div class="table wide"><table>
 <thead>
 <tr>
 <th>Test</th>
@@ -82,79 +71,78 @@
 </thead>
 <tbody>
 <tr>
-<td>Account IDs retained as text</td>
-<td>6 of 6</td>
-<td>6 of 6</td>
+<td data-label="Test"><div>Account IDs retained as text</div></td>
+<td data-label="Offer A"><div>6 of 6</div></td>
+<td data-label="Offer B"><div>6 of 6</div></td>
 </tr>
 <tr>
-<td>Invoices assignable by ID or unique name in this fixture</td>
-<td>2 of 6</td>
-<td>6 of 6</td>
+<td data-label="Test"><div>Invoices assignable by ID or unique name in this test</div></td>
+<td data-label="Offer A"><div>2 of 6</div></td>
+<td data-label="Offer B"><div>6 of 6</div></td>
 </tr>
 <tr>
-<td>Contacts linked correctly</td>
-<td>7 of 7</td>
-<td>7 of 7</td>
+<td data-label="Test"><div>Contacts linked correctly</div></td>
+<td data-label="Offer A"><div>7 of 7</div></td>
+<td data-label="Offer B"><div>7 of 7</div></td>
 </tr>
 <tr>
-<td>Two-line note</td>
-<td>Preserved</td>
-<td>Appears on one line</td>
+<td data-label="Test"><div>Two-line note</div></td>
+<td data-label="Offer A"><div>Preserved</div></td>
+<td data-label="Offer B"><div>Appears on one line</div></td>
 </tr>
 <tr>
-<td>Billing can identify the East branch from I-01</td>
-<td>No</td>
-<td>Yes</td>
+<td data-label="Test"><div>Billing can identify the East branch from I-01</div></td>
+<td data-label="Offer A"><div>No</div></td>
+<td data-label="Offer B"><div>Yes</div></td>
 </tr>
 </tbody>
-</table>
-<p>Offer A includes only display names on invoices. Four invoices belong to pairs of accounts with identical names. The other two have unique names in this small fixture. Even those matches would need checking at production scale.</p>
-<p>Offer B preserves the links but flattens the note. Ask the receiving team whether that affects use. A line break in a delivery instruction may matter. In this example, billing accepts the text as long as both instructions remain visible.</p>
-<p><strong>Decision.</strong> Advance B to a larger pilot and record the formatting exception. Give A a retest once it can supply a stable account key on each invoice. Ask both vendors to price any assistance required to reproduce the tested export.</p>
-<h2 id="5-put-a-price-on-exceptions-you-can-resolve">5. Put a price on exceptions you can resolve</h2>
-<p>Suppose a larger pilot identifies 600 formatting exceptions that can be fixed from the export alone. At four minutes each, that is 40 hours. Add eight hours for a second person to check the corrections. At a blended $65 per hour, the estimated cost is $3,120.</p>
-<table>
+</table></div>
+<p>Offer A puts only display names on invoices. Four belong to accounts whose names are shared with another account, and the remaining two are unique only within this small test. Offer B preserves the links but flattens the note. Ask the receiving team whether both delivery instructions remain usable without the line break. If the delivery team can use the note as it appears, carry that exception into a larger pilot with B. Retest A when its invoices include a stable account key. Ask both vendors to price any help you would need to reproduce their exports.</p>
+<h2 id="part-5">Put a price on exceptions you can resolve</h2>
+<p>Suppose the larger pilot finds 600 formatting errors that can be corrected from the export alone. At four minutes each that’s 40 hours, plus eight hours for someone else to review the corrections. At a blended $65 an hour, budget $3,120 before vendor fees, downtime or engineering work. The review allowance is an assumption; replace it with a timed sample before committing funds.</p>
+<div class="table wide"><table>
 <thead>
 <tr>
-<th align="right">Minutes per correction</th>
-<th align="right">Correction hours</th>
-<th align="right">Review hours</th>
-<th align="right">Total cost</th>
+<th>Minutes per correction</th>
+<th style="text-align:right">Correction hours</th>
+<th style="text-align:right">Review hours</th>
+<th style="text-align:right">Total cost</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="right">2</td>
-<td align="right">20</td>
-<td align="right">8</td>
-<td align="right">$1,820</td>
+<td data-label="Minutes per correction"><div>2</div></td>
+<td data-label="Correction hours" style="text-align:right"><div>20</div></td>
+<td data-label="Review hours" style="text-align:right"><div>8</div></td>
+<td data-label="Total cost" style="text-align:right"><div>$1,820</div></td>
 </tr>
 <tr>
-<td align="right">4</td>
-<td align="right">40</td>
-<td align="right">8</td>
-<td align="right">$3,120</td>
+<td data-label="Minutes per correction"><div>4</div></td>
+<td data-label="Correction hours" style="text-align:right"><div>40</div></td>
+<td data-label="Review hours" style="text-align:right"><div>8</div></td>
+<td data-label="Total cost" style="text-align:right"><div>$3,120</div></td>
 </tr>
 <tr>
-<td align="right">8</td>
-<td align="right">80</td>
-<td align="right">8</td>
-<td align="right">$5,720</td>
+<td data-label="Minutes per correction"><div>8</div></td>
+<td data-label="Correction hours" style="text-align:right"><div>80</div></td>
+<td data-label="Review hours" style="text-align:right"><div>8</div></td>
+<td data-label="Total cost" style="text-align:right"><div>$5,720</div></td>
 </tr>
 </tbody>
-</table>
-<p>These figures exclude vendor charges, downtime and engineering work. The eight review hours are a fixed planning assumption. Replace them with a timed sample before approving a budget.</p>
-<p>A missing relationship belongs in a different column. If nobody can determine which branch owns an invoice, another hour of manual work may produce nothing more than a more expensive guess. Leave that cost unpriced and escalate the gap.</p>
-<h2 id="6-the-request-to-send-each-finalist">6. The request to send each finalist</h2>
+</table></div>
+<p>Treat a missing relationship differently. If nobody can establish which branch owns an invoice from the available evidence, a larger manual budget buys a more expensive guess. Leave that cost unpriced and escalate the gap.</p>
+<h2 id="part-6">The request to send each finalist</h2>
 <blockquote>
-<p>Please provide a sample account, contact and invoice export from the subscription tier in your proposal. Include field definitions, the keys connecting the files and a list of any fields omitted from the standard export.</p>
-<p>We will run a two-hour import trial with synthetic records. Please identify any steps that require your team, the usual lead time for those steps and any additional fees. If the export changes after cancellation, describe the difference and the period during which we can retrieve the files.</p>
+<p>Please provide an account, contact and invoice export from the subscription tier in your proposal. Include the field definitions, the keys connecting the files and a list of fields omitted from the standard export.</p>
+<p>We’ll run a two-hour import trial with synthetic records. Tell us which steps need your team, their usual lead times and any additional fees. If the export changes after cancellation, describe the difference and tell us how long the files remain available.</p>
 </blockquote>
-<p>Keep the completed trial with the purchase decision. When a system changes hands, the most useful handover document may be the six accounts someone had the foresight to move before signing.</p>
-<h2 id="sources-and-limits">Sources and limits</h2>
-<ol>
-<li><a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180, section 2</a> · Common CSV syntax. Informational guidance, not a guarantee of application behavior.</li>
-<li><a href="https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers">Microsoft Support, Keeping leading zeros and large numbers</a> · Excel conversion behavior and options for importing text.</li>
-<li><a href="https://www.w3.org/TR/tabular-metadata/">W3C, Metadata Vocabulary for Tabular Data</a> · Machine-readable metadata for tabular datasets.</li>
-</ol>
-<p>The sources support the file-handling discussion. The trial, acceptance criteria and financial scenarios are proposed methods, not reported field results.</p></div> </div> </article> <section class="section rule"> <h2>Related work</h2> <ul class="work-list"> <li class="grid work-row" data-work="J01" data-title="Как дозагрузить пропущенные контакты в Fieldnote Desk How to finish a partial contact import" data-teaser="Справка помогает загрузить 82 пропущенные строки без повторного создания 418 карточек. A help article recovers 82 missing rows without duplicating 418 contacts." data-priority="154"> <span class="work-id label muted">J01</span> <div class="work-heading"> <p class="label muted">Documentation and strategy</p> <h3><a href="/portfolio/en/works/j01/">How to finish a partial contact import</a></h3> </div> <p class="right copy work-teaser">A help article recovers 82 missing rows without duplicating 418 contacts.</p> <span class="work-lang label" title="Original">RU</span> </li> </ul> </section></main> <footer class="wrap"> <div class="footer rule"> <div> <p class="label">Anna Kirshin</p> <a href="mailto:annakirshin@gmail.com">annakirshin@gmail.com</a> </div>  <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a> </div> </footer> </body></html>
+<p>Keep the mapping, exception register and billing checks with the purchase decision. If you leave the vendor later, the migration team can start with the field mapping and known failures rather than rediscovering what the export leaves out.</p>
+<h2 id="part-7">Sources and scope</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180, section 2</a> describes common CSV syntax; it doesn’t guarantee application behaviour.</li>
+<li><a href="https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers">Microsoft Support: keeping leading zeros and large numbers</a> explains Excel’s conversions and options for importing identifiers as text.</li>
+<li><a href="https://www.w3.org/TR/tabular-metadata/">W3C: Metadata Vocabulary for Tabular Data</a> describes machine-readable metadata for tabular datasets.</li>
+</ul>
+<p>The test fixture, vendor responses and costs illustrate the method; they do not report a live migration.</p>
+</article></div><div class="sectionlabel"><span class="cap">Related work</span></div><div class="rows"><a href="/portfolio/en/works/i04/" class="row" data-k="works/i04" data-tags="ux software" data-lang="EN"><span>Interface copy</span><strong>The first rota without the first notification</strong><small>EN</small><b aria-hidden="true">↗</b></a><a href="/portfolio/en/works/i05/" class="row" data-k="works/i05" data-tags="ux software editing" data-lang="EN"><span>Interface copy</span><strong>Writing for a transcript that can still change</strong><small>EN</small><b aria-hidden="true">↗</b></a><a href="/portfolio/en/works/i06/" class="row" data-k="works/i06" data-tags="ux software culture editing" data-lang="EN"><span>Interface copy</span><strong>Exchange just one of two theatre tickets</strong><small>EN</small><b aria-hidden="true">↗</b></a></div></div></main>
+ <footer><div class="wrap"><div class="foot"><a class="" href="/portfolio/en/about/">Anna Kirshin</a><a class="" href="/portfolio/en/cv/">CV</a><a href="#top">Top ↑</a></div><a class="mail" href="mailto:annakirshin@gmail.com">annakirshin@gmail.com ↗</a></div></footer><script src="/portfolio/site.js"></script></body></html>
